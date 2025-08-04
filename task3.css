@@ -1,0 +1,156 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+  color: #fff;
+  background-color: #0a0a0a;
+}
+
+.background-animation {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, #1a1a1a, #000000);
+  background-size: 600% 600%;
+  animation: animatedBg 20s ease infinite;
+  z-index: -1;
+}
+
+@keyframes animatedBg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.loader {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.spinner {
+  margin-top: 20px;
+  width: 40px;
+  height: 40px;
+  border: 4px solid #00ffff;
+  border-top: 4px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.container {
+  max-width: 800px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  transform: perspective(1000px);
+  animation: fadeIn 1s ease forwards;
+  display: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.tabs {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 2rem;
+}
+
+.tab {
+  flex: 1;
+  margin: 0 5px;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #00ffff;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.tab:hover {
+  transform: scale(1.05);
+  background: rgba(0, 255, 255, 0.2);
+}
+
+.tab.active {
+  background: #00ffff;
+  color: #000;
+}
+
+.card {
+  background: rgba(255,255,255,0.05);
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 0 15px rgba(0,255,255,0.15);
+  transition: all 0.3s;
+  transform: translateZ(0);
+}
+
+.card h2 {
+  margin-bottom: 1rem;
+}
+
+.hidden {
+  display: none;
+}
+
+input[type="text"] {
+  padding: 0.8rem;
+  width: 80%;
+  margin-top: 1rem;
+  border-radius: 10px;
+  border: none;
+}
+
+button {
+  margin-top: 1.2rem;
+  padding: 0.7rem 1.4rem;
+  background: #00ffff;
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+  background: #00cccc;
+  transform: scale(1.05);
+}
+
+@media (max-width: 600px) {
+  .tabs {
+    flex-direction: column;
+  }
+}

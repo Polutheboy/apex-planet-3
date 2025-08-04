@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gaming Style Interactive App</title>
+  <link rel="stylesheet" href="task3.css" />
+</head>
+<body>
+  <div class="background-animation"></div>
+
+  <div class="loader" id="loader">
+    <h1>Loading...</h1>
+    <div class="spinner"></div>
+  </div>
+
+  <div class="container" id="mainContent">
+    <header>
+      <h1>🎮 Interactive Zone</h1>
+      <p>Select a tab to explore</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="quiz">🧠 Quiz</button>
+      <button class="tab" data-tab="joke">😂 Joke</button>
+      <button class="tab" data-tab="weather">🌦️ Weather</button>
+    </nav>
+
+    <section class="card" id="quiz-tab">
+      <h2>🧠 Quiz Time</h2>
+      <div id="quiz-container"></div>
+      <button id="next-btn">Next</button>
+    </section>
+
+    <section class="card hidden" id="joke-tab">
+      <h2>😂 Random Joke</h2>
+      <p id="joke">Click below to get a joke!</p>
+      <button id="joke-btn">Get Joke</button>
+    </section>
+
+    <section class="card hidden" id="weather-tab">
+      <h2>🌦️ Weather Info</h2>
+      <input type="text" id="cityInput" placeholder="Enter city name" />
+      <button id="getWeather">Get Weather</button>
+      <p id="weatherResult"></p>
+    </section>
+  </div>
+
+  <script src="task3.js"></script>
+</body>
+</html>
